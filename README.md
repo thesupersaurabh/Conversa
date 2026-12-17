@@ -22,3 +22,11 @@ Conversa is a real-time chat application that allows users to engage in instant 
 3. Run the app using `python app.py`.
 4. Access the app through your web browser at `http://localhost:5000`.
 
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+The application is available at `http://localhost:5000`.
+

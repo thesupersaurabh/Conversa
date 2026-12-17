@@ -2,9 +2,10 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from flask_socketio import join_room, leave_room, send, SocketIO
 import random
 from string import ascii_uppercase
+import os
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "secret_key" #this is just for example
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "secret_key")
 socketio = SocketIO(app)
 
 rooms = {}
@@ -103,4 +104,9 @@ def disconnect():
     print(f"{name} has left the room {room}")
 
 if __name__ == "__main__":
-    socketio.run(app, debug=True)
+    socketio.run(
+        app,
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("FLASK_DEBUG", "false").lower() == "true",
+    )
