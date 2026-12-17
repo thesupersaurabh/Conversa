@@ -90,7 +90,7 @@ def connect(auth):
     print(f"{name} joined room {room}")
 
 @socketio.on("disconnect")
-def disconnect():
+def disconnect(_reason=None):
     room = session.get("room")
     name = session.get("name")
     leave_room(room)
